@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# LaTeX temporary files
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Private information
+.env
+.env.*
+*.pem
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Market datasets pending redistribution permission
+data/raw/
+data/processed/report/main_before_final.tex

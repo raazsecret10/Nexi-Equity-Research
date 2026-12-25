@@ -1,0 +1,1374 @@
+
+% ============================================================
+% CHAPTER 6: QUANTITATIVE RISK ANALYSIS
+% ============================================================
+
+\section{Introduction}
+
+The previous chapter examined the historical
+performance and statistical characteristics
+of Nexi S.p.A. relative to the Italian equity
+market and selected European payment companies.
+
+This chapter extends the analysis by examining
+risk-adjusted performance, systematic market
+exposure, relative performance, and downside risk.
+
+The objective is to determine whether historical
+returns adequately compensated investors for
+the observed level of investment risk.
+
+The analysis is based on 1,949 common-date
+simple return observations covering the period
+from April 2019 to December 2026.
+
+All calculations were implemented using:
+
+\begin{center}
+\texttt{05\_risk\_analysis.py}
+\end{center}
+
+% ============================================================
+\section{Methodological Assumptions}
+% ============================================================
+
+Unlike the descriptive statistical analysis
+presented in Chapter 5, the quantitative
+risk analysis primarily employs simple returns.
+
+Simple returns are defined as:
+
+\begin{equation}
+R_{i,t} =
+\frac{P_{i,t}}{P_{i,t-1}}-1
+\end{equation}
+
+The following assumptions are adopted:
+
+\begin{itemize}
+    \item FTSE MIB is selected as the market benchmark;
+    \item The annualization factor is 252 observations;
+    \item The preliminary risk-free rate is zero;
+    \item Rolling beta is estimated using 252 observations;
+    \item Historical VaR and Expected Shortfall are
+    calculated at confidence levels of 95\% and 99\%.
+\end{itemize}
+
+The zero risk-free rate is a simplifying
+assumption for the preliminary analysis.
+
+It does not represent the actual historical
+risk-free investment opportunity available
+to European investors.
+
+A more comprehensive specification would
+incorporate a time-varying euro-denominated
+risk-free rate.
+
+Consequently, the estimated risk-adjusted
+performance measures and regression alpha
+should be interpreted as preliminary results.
+
+% ============================================================
+\section{Annualized Return and Volatility}
+% ============================================================
+
+The annualized arithmetic mean return
+is calculated as:
+
+\begin{equation}
+\mu_{i,annual}
+=
+252\bar{R}_i
+\end{equation}
+
+where:
+
+\begin{equation}
+\bar{R}_i =
+\frac{1}{T}
+\sum_{t=1}^{T}R_{i,t}
+\end{equation}
+
+Annualized volatility is estimated as:
+
+\begin{equation}
+\sigma_{i,annual}
+=
+\sqrt{252}\,s_i
+\end{equation}
+
+where $s_i$ represents the sample standard
+deviation of simple returns.
+
+\begin{table}[H]
+\centering
+\caption{Annualized return and volatility}
+\begin{tabular}{lrr}
+\toprule
+Asset & Arithmetic return (\%) & Volatility (\%) \\
+\midrule
+Nexi & 0.3877 & 36.8829 \\
+FTSE MIB & 12.9165 & 20.7583 \\
+Adyen & 14.1044 & 46.8625 \\
+Worldline & -31.4870 & 58.1799 \\
+\bottomrule
+\end{tabular}
+\label{tab:annual_risk_return}
+\end{table}
+
+Nexi recorded an annualized arithmetic
+return of approximately 0.39\%, accompanied
+by annualized volatility of 36.88\%.
+
+The benchmark generated substantially
+higher arithmetic returns while exhibiting
+considerably lower historical volatility.
+
+Among the selected payment companies,
+Nexi exhibited the lowest annualized
+simple-return volatility.
+
+Nevertheless, its historical return
+was substantially below that of Adyen.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]
+{08_risk_return_comparison.png}
+\caption{Historical annualized risk-return comparison}
+\label{fig:risk_return_comparison}
+\end{figure}
+
+\noindent
+\textit{Source: Author's calculations based on
+Yahoo Finance data.}
+
+The historical risk-return relationship
+illustrates the relatively weak compensation
+for risk associated with Nexi during
+the observation period.
+
+% ============================================================
+\section{Arithmetic and Geometric Returns}
+% ============================================================
+
+An important finding concerns the difference
+between Nexi's positive annualized arithmetic
+return and its negative compound annual
+growth rate.
+
+\begin{table}[H]
+\centering
+\caption{Arithmetic and compounded performance}
+\begin{tabular}{lr}
+\toprule
+Measure & Nexi (\%) \\
+\midrule
+Annualized arithmetic return & 0.3877 \\
+Compound annual growth rate & -6.3095 \\
+Annualized volatility & 36.8829 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This difference can be explained in part
+by the effect of volatility on compounded
+investment performance.
+
+Under a second-order approximation,
+the annualized geometric growth rate
+can be expressed as:
+
+\begin{equation}
+g \approx
+\mu-\frac{1}{2}\sigma^2
+\end{equation}
+
+Substituting the estimated Nexi parameters:
+
+\begin{equation}
+g \approx
+0.003877-
+\frac{1}{2}(0.368829)^2
+\end{equation}
+
+\begin{equation}
+g \approx -6.41\%
+\end{equation}
+
+The approximation is relatively close
+to the observed CAGR of $-6.31\%$.
+
+However, this relationship is approximate
+and may become less accurate when returns
+exhibit substantial skewness, excess
+kurtosis, and extreme observations.
+
+The arithmetic and geometric measures
+also employ different annualization
+conventions in this study.
+
+The result nevertheless illustrates
+the economically significant effect
+of volatility on long-term compounded
+shareholder performance.
+
+% ============================================================
+\section{Risk-Adjusted Performance Measures}
+% ============================================================
+
+\subsection{Sharpe Ratio}
+
+The Sharpe ratio measures the average
+excess return generated per unit of
+total return volatility.
+
+The annualized Sharpe ratio is defined as:
+
+\begin{equation}
+SR_i =
+\sqrt{252}
+\frac{
+\overline{R_i-R_f}
+}{
+s_i
+}
+\end{equation}
+
+where $R_f$ represents the risk-free
+return per observation.
+
+Under the preliminary assumption
+that $R_f=0$, the expression simplifies to:
+
+\begin{equation}
+SR_i =
+\sqrt{252}
+\frac{\bar{R}_i}{s_i}
+\end{equation}
+
+For Nexi:
+
+\begin{equation}
+SR_{Nexi}
+=
+\frac{0.003877}{0.368829}
+\approx 0.0105
+\end{equation}
+
+The estimated Sharpe ratio is close
+to zero, indicating that Nexi generated
+very limited historical arithmetic
+return relative to its total volatility
+under the assumed risk-free rate.
+
+\subsection{Sortino Ratio}
+
+The Sortino ratio modifies the
+risk-adjusted performance framework
+by focusing on downside variability.
+
+Unlike the Sharpe ratio, it does not
+directly penalize positive return
+deviations above the selected target.
+
+Downside deviation is calculated as:
+
+\begin{equation}
+DD_i =
+\sqrt{
+\frac{1}{T}
+\sum_{t=1}^{T}
+\left[
+\min(R_{i,t}-R_{f,t},0)
+\right]^2
+}
+\end{equation}
+
+The annualized Sortino ratio is:
+
+\begin{equation}
+SoR_i =
+\sqrt{252}
+\frac{
+\overline{R_i-R_f}
+}{
+DD_i
+}
+\end{equation}
+
+Nexi recorded a Sortino ratio of:
+
+\begin{equation}
+SoR_{Nexi}=0.0145
+\end{equation}
+
+The low positive value indicates
+limited historical excess return
+relative to downside variability.
+
+\subsection{Calmar Ratio}
+
+The Calmar ratio compares compounded
+annual performance with the magnitude
+of the maximum historical drawdown.
+
+It is defined as:
+
+\begin{equation}
+CR_i =
+\frac{CAGR_i}{|MDD_i|}
+\end{equation}
+
+For Nexi:
+
+\begin{equation}
+CR_{Nexi}
+=
+\frac{-0.063095}{0.849442}
+\end{equation}
+
+\begin{equation}
+CR_{Nexi}\approx -0.0743
+\end{equation}
+
+The negative Calmar ratio reflects
+negative compounded performance
+relative to the substantial historical
+peak-to-trough loss.
+
+In this study, the ratio is calculated
+over the full observation period
+rather than a conventional shorter
+evaluation window.
+
+\subsection{Comparative Results}
+
+\begin{table}[H]
+\centering
+\caption{Risk-adjusted performance comparison}
+\resizebox{\textwidth}{!}{
+\input{tables/risk_adjusted_performance.tex}
+}
+\label{tab:risk_adjusted_performance}
+\end{table}
+
+The FTSE MIB exhibits the strongest
+Sharpe and Sortino ratios among
+the selected instruments.
+
+Adyen also recorded positive
+risk-adjusted performance, although
+its higher volatility reduced
+its Sharpe ratio relative to
+the benchmark.
+
+Nexi's risk-adjusted performance
+remained close to zero.
+
+Worldline recorded negative
+Sharpe, Sortino, and Calmar ratios,
+reflecting its substantially negative
+historical performance.
+
+These findings are conditional on
+the selected observation period,
+benchmark, and risk-free rate assumption.
+
+% ============================================================
+\section{Systematic Market Risk}
+% ============================================================
+
+\subsection{Market Regression Framework}
+
+Systematic market exposure is examined
+using a single-factor market regression
+motivated by the Capital Asset Pricing
+Model (CAPM).
+
+The theoretical CAPM relationship
+is expressed as:
+
+\begin{equation}
+E[R_i]
+=
+R_f+
+\beta_i
+\left(
+E[R_M]-R_f
+\right)
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $E[R_i]$ is the expected asset return;
+    \item $R_f$ is the risk-free rate;
+    \item $E[R_M]$ is the expected market return;
+    \item $\beta_i$ measures systematic market exposure.
+\end{itemize}
+
+The empirical regression specification
+is given by:
+
+\begin{equation}
+R_{i,t}-R_{f,t}
+=
+\alpha_i+
+\beta_i(R_{M,t}-R_{f,t})
++
+\varepsilon_{i,t}
+\end{equation}
+
+The FTSE MIB is used as a proxy
+for the market portfolio.
+
+It should be noted that the FTSE MIB
+does not represent the complete
+theoretical market portfolio.
+
+\subsection{Beta Estimation}
+
+Market beta is estimated as:
+
+\begin{equation}
+\widehat{\beta}_i
+=
+\frac{
+\operatorname{Cov}
+(R_i-R_f,R_M-R_f)
+}{
+\operatorname{Var}(R_M-R_f)
+}
+\end{equation}
+
+Under a constant zero risk-free rate:
+
+\begin{equation}
+\widehat{\beta}_i
+=
+\frac{
+\operatorname{Cov}(R_i,R_M)
+}{
+\operatorname{Var}(R_M)
+}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Estimated full-sample market beta}
+\begin{tabular}{lr}
+\toprule
+Asset & Beta \\
+\midrule
+Nexi & 0.9668 \\
+FTSE MIB & 1.0000 \\
+Adyen & 0.8485 \\
+Worldline & 0.9765 \\
+\bottomrule
+\end{tabular}
+\label{tab:market_beta}
+\end{table}
+
+Nexi recorded an estimated market
+beta of 0.9668.
+
+A one-percentage-point change
+in the FTSE MIB return is therefore
+associated with an approximately
+0.97-percentage-point change in
+Nexi's return, on average, according
+to the fitted market model.
+
+The estimated beta is close to one,
+indicating systematic market exposure
+similar in magnitude to that of
+the selected benchmark.
+
+However, beta measures systematic
+exposure rather than total investment risk.
+
+Nexi's substantially higher total
+volatility indicates that additional
+sources of return variability
+remain economically important.
+
+% ============================================================
+\section{Regression Alpha}
+% ============================================================
+
+The regression intercept represents
+the average excess return not
+explained by the estimated market
+exposure.
+
+The sample alpha is calculated as:
+
+\begin{equation}
+\widehat{\alpha}_i
+=
+\overline{R_i-R_f}
+-
+\widehat{\beta}_i
+\overline{R_M-R_f}
+\end{equation}
+
+The annualized arithmetic alpha
+is calculated as:
+
+\begin{equation}
+\widehat{\alpha}_{i,annual}
+=
+252\widehat{\alpha}_i
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Estimated annualized regression alpha}
+\begin{tabular}{lr}
+\toprule
+Asset & Annualized alpha (\%) \\
+\midrule
+Nexi & -12.0994 \\
+FTSE MIB & 0.0000 \\
+Adyen & 3.1450 \\
+Worldline & -44.0999 \\
+\bottomrule
+\end{tabular}
+\label{tab:regression_alpha}
+\end{table}
+
+Nexi recorded an annualized
+regression alpha of approximately
+$-12.10\%$.
+
+The negative estimate indicates
+historical underperformance relative
+to the fitted single-factor
+market model.
+
+Adyen recorded a positive estimated
+alpha, while Worldline exhibited
+substantially negative alpha.
+
+These estimates should not be
+interpreted as statistically significant
+abnormal returns without further
+econometric investigation.
+
+Confidence intervals, regression
+standard errors, and hypothesis
+tests have not yet been estimated.
+
+Furthermore, the benchmark and
+risk-free rate assumptions may
+influence the resulting alpha estimates.
+
+% ============================================================
+\section{Explanatory Power of the Market Model}
+% ============================================================
+
+The coefficient of determination,
+denoted by $R^2$, measures the
+proportion of sample return variation
+explained by the fitted regression.
+
+For a single-factor regression
+with an intercept:
+
+\begin{equation}
+R_i^2 =
+\operatorname{Corr}(R_i,R_M)^2
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Market regression explanatory power}
+\begin{tabular}{lrr}
+\toprule
+Asset & $R^2$ & Explained variation (\%) \\
+\midrule
+Nexi & 0.2961 & 29.61 \\
+FTSE MIB & 1.0000 & 100.00 \\
+Adyen & 0.1413 & 14.13 \\
+Worldline & 0.1214 & 12.14 \\
+\bottomrule
+\end{tabular}
+\label{tab:market_r_squared}
+\end{table}
+
+Approximately 29.61\% of Nexi's
+sample return variation is explained
+by movements in the FTSE MIB.
+
+The remaining proportion is:
+
+\begin{equation}
+1-R^2 =
+1-0.2961
+=
+0.7039
+\end{equation}
+
+Therefore, approximately 70.39\%
+of Nexi's return variation remains
+unexplained by the selected
+single-factor market model.
+
+This unexplained component may
+include:
+
+\begin{itemize}
+    \item Company-specific developments;
+    \item European payment-sector factors;
+    \item Changes in financing conditions;
+    \item Regulatory and competitive developments;
+    \item Other omitted systematic risk factors;
+    \item Unanticipated market information.
+\end{itemize}
+
+The unexplained variation should
+not be interpreted exclusively
+as diversifiable company-specific
+risk because the regression may
+omit relevant systematic factors.
+
+% ============================================================
+\section{Time-Varying Market Beta}
+% ============================================================
+
+Full-sample beta provides a single
+estimate of historical systematic
+market exposure.
+
+However, the relationship between
+Nexi and the Italian equity market
+may change over time.
+
+To investigate this possibility,
+rolling beta is estimated using
+252 consecutive common-date
+return observations.
+
+The rolling estimator is defined as:
+
+\begin{equation}
+\widehat{\beta}_{i,t}^{(w)}
+=
+\frac{
+\operatorname{Cov}_{t,w}(R_i,R_M)
+}{
+\operatorname{Var}_{t,w}(R_M)
+}
+\end{equation}
+
+where:
+
+\begin{equation}
+w=252
+\end{equation}
+
+The selected window approximately
+represents one trading year.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]
+{07_nexi_rolling_beta.png}
+\caption{Nexi rolling market beta:
+252-observation estimation window}
+\label{fig:nexi_rolling_beta}
+\end{figure}
+
+\noindent
+\textit{Source: Author's calculations based on
+Yahoo Finance data.}
+
+\subsection{Rolling Beta Statistics}
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics of Nexi rolling beta}
+\begin{tabular}{lr}
+\toprule
+Statistic & Value \\
+\midrule
+Observations & 1698 \\
+Mean & 0.9875 \\
+Standard deviation & 0.1433 \\
+Minimum & 0.6179 \\
+First quartile & 0.9431 \\
+Median & 1.0015 \\
+Third quartile & 1.0634 \\
+Maximum & 1.2960 \\
+Latest estimate & 0.6802 \\
+\bottomrule
+\end{tabular}
+\label{tab:rolling_beta_statistics}
+\end{table}
+
+The historical rolling beta estimates
+range between 0.6179 and 1.2960.
+
+The mean rolling beta of 0.9875
+and median of 1.0015 indicate
+that Nexi's historical systematic
+market exposure has generally
+been close to one.
+
+Nevertheless, the observed range
+demonstrates that the estimated
+market relationship is not constant.
+
+The latest rolling beta, estimated
+at the end of the common sample
+on 21 December 2026, is 0.6802.
+
+The relative difference from
+the historical rolling mean is:
+
+\begin{equation}
+\Delta\beta =
+\frac{0.6802-0.9875}{0.9875}
+\end{equation}
+
+\begin{equation}
+\Delta\beta\approx -31.12\%
+\end{equation}
+
+The latest estimate indicates
+lower recent market sensitivity
+relative to the historical average.
+
+However, a decline in beta does
+not necessarily imply a decline
+in total volatility or downside risk.
+
+Rolling estimates also rely on
+overlapping observation windows
+and should not be interpreted
+as independent measurements.
+
+% ============================================================
+\section{Relative Performance and Active Risk}
+% ============================================================
+
+\subsection{Active Return}
+
+Active return measures the
+difference between an asset's
+return and its benchmark return.
+
+It is defined as:
+
+\begin{equation}
+AR_{i,t}=R_{i,t}-R_{M,t}
+\end{equation}
+
+The annualized arithmetic active
+return is:
+
+\begin{equation}
+AR_{i,annual}
+=
+252\overline{AR}_i
+\end{equation}
+
+For Nexi:
+
+\begin{equation}
+AR_{Nexi,annual}
+=
+0.3877\%-12.9165\%
+\end{equation}
+
+\begin{equation}
+AR_{Nexi,annual}
+=
+-12.5288\%
+\end{equation}
+
+This measure differs from regression
+alpha because it does not adjust
+for the estimated market beta.
+
+\subsection{Tracking Error}
+
+Tracking error measures the
+variability of active returns
+relative to a benchmark.
+
+Annualized tracking error is:
+
+\begin{equation}
+TE_i =
+\sqrt{252}
+\operatorname{Std}(R_i-R_M)
+\end{equation}
+
+Nexi recorded annualized
+tracking error of:
+
+\begin{equation}
+TE_{Nexi}=30.9530\%
+\end{equation}
+
+This indicates substantial
+historical deviations from
+the return behaviour of the
+Italian equity market.
+
+\subsection{Information Ratio}
+
+The information ratio measures
+average active return per unit
+of active risk.
+
+It is defined as:
+
+\begin{equation}
+IR_i =
+\frac{
+252\overline{AR}_i
+}{
+TE_i
+}
+\end{equation}
+
+For Nexi:
+
+\begin{equation}
+IR_{Nexi}
+=
+\frac{-0.125288}{0.309530}
+\end{equation}
+
+\begin{equation}
+IR_{Nexi}\approx -0.4048
+\end{equation}
+
+The negative information ratio
+indicates negative historical
+active return relative to
+the magnitude of benchmark
+deviation.
+
+\begin{table}[H]
+\centering
+\caption{Benchmark-relative performance and risk}
+\resizebox{\textwidth}{!}{
+\input{tables/benchmark_analysis.tex}
+}
+\label{tab:benchmark_analysis}
+\end{table}
+
+The benchmark itself has zero
+tracking error because its
+active return relative to itself
+is identically zero.
+
+Its information ratio is
+therefore undefined.
+
+% ============================================================
+\section{Historical Value at Risk}
+% ============================================================
+
+\subsection{Definition}
+
+Value at Risk (VaR) estimates
+a loss threshold associated
+with a specified confidence
+level and return horizon.
+
+Let $R_i$ denote the return
+distribution of asset $i$.
+
+Historical VaR is calculated
+using the empirical return
+quantile:
+
+\begin{equation}
+VaR_{i,c}
+=
+-Q_{1-c}(R_i)
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $c$ represents the confidence level;
+    \item $Q_{1-c}$ represents the corresponding
+    lower-tail return quantile.
+\end{itemize}
+
+At a confidence level of 95\%:
+
+\begin{equation}
+VaR_{i,95}
+=
+-Q_{0.05}(R_i)
+\end{equation}
+
+At a confidence level of 99\%:
+
+\begin{equation}
+VaR_{i,99}
+=
+-Q_{0.01}(R_i)
+\end{equation}
+
+The historical simulation approach
+does not impose a normal distribution
+on the observed returns.
+
+This is particularly relevant
+given the negative skewness
+and substantial excess kurtosis
+documented in Chapter 5.
+
+\subsection{Empirical VaR Results}
+
+\begin{table}[H]
+\centering
+\caption{Historical Value at Risk}
+\begin{tabular}{lrr}
+\toprule
+Asset & VaR 95\% & VaR 99\% \\
+\midrule
+Nexi & 3.4737\% & 6.6248\% \\
+FTSE MIB & 1.9165\% & 3.7241\% \\
+Adyen & 3.9533\% & 6.9691\% \\
+Worldline & 5.0943\% & 10.2388\% \\
+\bottomrule
+\end{tabular}
+\label{tab:historical_var}
+\end{table}
+
+Nexi recorded historical VaR
+estimates of approximately
+3.47\% and 6.62\% at confidence
+levels of 95\% and 99\%,
+respectively.
+
+The 99\% VaR estimate indicates
+that approximately 1\% of
+historical return observations
+were associated with losses
+at or beyond the estimated
+6.62\% threshold.
+
+This estimate does not represent
+the maximum possible loss.
+
+Actual losses may substantially
+exceed the VaR threshold.
+
+Furthermore, the estimates
+are based on common-date
+return intervals, which may
+occasionally span more than
+one trading session.
+
+% ============================================================
+\section{Historical Expected Shortfall}
+% ============================================================
+
+\subsection{Definition}
+
+Expected Shortfall (ES) measures
+the average loss within the
+lower tail of the return
+distribution.
+
+Unlike VaR, Expected Shortfall
+provides information regarding
+the magnitude of losses beyond
+the selected quantile threshold.
+
+The empirical estimator used
+in this study is:
+
+\begin{equation}
+ES_{i,c}
+=
+-
+E
+\left[
+R_i
+\mid
+R_i\leq Q_{1-c}(R_i)
+\right]
+\end{equation}
+
+The corresponding sample
+estimator is:
+
+\begin{equation}
+\widehat{ES}_{i,c}
+=
+-\frac{1}{N_c}
+\sum_{t\in\mathcal{S}_c}
+R_{i,t}
+\end{equation}
+
+where:
+
+\begin{equation}
+\mathcal{S}_c
+=
+\left\{
+t:
+R_{i,t}
+\leq
+\widehat{Q}_{1-c}(R_i)
+\right\}
+\end{equation}
+
+and $N_c$ represents the number
+of observations within the
+selected empirical tail.
+
+\subsection{Empirical Expected Shortfall Results}
+
+\begin{table}[H]
+\centering
+\caption{Historical Expected Shortfall}
+\begin{tabular}{lrr}
+\toprule
+Asset & ES 95\% & ES 99\% \\
+\midrule
+Nexi & 5.4013\% & 9.5359\% \\
+FTSE MIB & 3.1965\% & 5.6905\% \\
+Adyen & 6.3182\% & 11.5062\% \\
+Worldline & 8.6201\% & 16.8090\% \\
+\bottomrule
+\end{tabular}
+\label{tab:historical_es}
+\end{table}
+
+Nexi's historical Expected
+Shortfall at the 99\% confidence
+level is approximately 9.54\%.
+
+This represents the average
+observed loss among returns
+within the selected extreme
+lower tail of the historical
+distribution.
+
+The corresponding estimate
+for the FTSE MIB is approximately
+5.69\%.
+
+Nexi therefore exhibits greater
+historical tail-loss exposure
+than the domestic market
+benchmark.
+
+Nevertheless, its historical
+Expected Shortfall estimates
+are lower than those of both
+Adyen and Worldline.
+
+% ============================================================
+\section{Comparative Downside Risk}
+% ============================================================
+
+\begin{table}[H]
+\centering
+\caption{Historical downside-risk comparison}
+\resizebox{\textwidth}{!}{
+\input{tables/downside_risk.tex}
+}
+\label{tab:downside_risk}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]
+{09_var_expected_shortfall.png}
+\caption{Historical Value at Risk and Expected Shortfall}
+\label{fig:var_expected_shortfall}
+\end{figure}
+
+\noindent
+\textit{Source: Author's calculations based on
+Yahoo Finance data.}
+
+The historical downside-risk
+comparison reveals a consistent
+ordering across the selected
+VaR and Expected Shortfall measures.
+
+The FTSE MIB exhibits the lowest
+estimated downside risk, followed
+by Nexi, Adyen, and Worldline.
+
+The difference between Nexi's
+99\% Expected Shortfall and
+Value at Risk is:
+
+\begin{equation}
+ES_{99}-VaR_{99}
+=
+9.5359\%-6.6248\%
+\end{equation}
+
+\begin{equation}
+ES_{99}-VaR_{99}
+=
+2.9111
+\end{equation}
+
+percentage points.
+
+This difference illustrates
+the additional loss severity
+observed beyond the historical
+VaR threshold.
+
+% ============================================================
+\section{Monetary Interpretation of Downside Risk}
+% ============================================================
+
+To provide an economically
+intuitive interpretation,
+consider a hypothetical
+EUR 10,000 position in Nexi.
+
+The monetary Value at Risk
+is calculated as:
+
+\begin{equation}
+VaR_{EUR}=V_0\times VaR
+\end{equation}
+
+Similarly:
+
+\begin{equation}
+ES_{EUR}=V_0\times ES
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Historical downside risk of a hypothetical
+EUR 10,000 Nexi position}
+\begin{tabular}{lrr}
+\toprule
+Confidence level & VaR (EUR) & ES (EUR) \\
+\midrule
+95\% & 347.37 & 540.13 \\
+99\% & 662.48 & 953.59 \\
+\bottomrule
+\end{tabular}
+\label{tab:monetary_risk}
+\end{table}
+
+At the 99\% confidence level,
+the estimated historical loss
+threshold is EUR 662.48.
+
+The average loss within the
+corresponding historical
+lower tail is EUR 953.59.
+
+These calculations assume a
+fixed hypothetical investment
+value and exclude transaction
+costs, taxes, and liquidity
+constraints.
+
+They represent historical
+risk illustrations rather
+than predictions of future
+investment losses.
+
+% ============================================================
+\section{Limitations of the Quantitative Risk Analysis}
+% ============================================================
+
+The quantitative risk estimates
+are subject to several limitations.
+
+\subsection{Risk-Free Rate Assumption}
+
+The preliminary analysis assumes
+a constant zero risk-free rate.
+
+The incorporation of historical
+euro-denominated risk-free returns
+would improve the interpretation
+of the Sharpe ratio, Sortino ratio,
+and regression alpha.
+
+\subsection{Benchmark Selection}
+
+The FTSE MIB is a domestic
+price-based equity index.
+
+The comparison between adjusted
+equity prices and a price index
+does not fully account for
+differences in dividend treatment.
+
+A total-return benchmark would
+provide a more consistent
+comparison.
+
+Furthermore, a European market
+or sector-specific benchmark
+could provide additional insight
+into Nexi's systematic exposure.
+
+\subsection{Regression Inference}
+
+The market regression parameters
+are reported as point estimates.
+
+Statistical significance tests,
+confidence intervals, and robust
+standard errors have not yet
+been calculated.
+
+Consequently, the estimated
+alpha and beta should not be
+interpreted as statistically
+established deviations from
+specific theoretical values.
+
+\subsection{Historical Tail-Risk Estimation}
+
+Historical simulation assumes
+that past return observations
+provide relevant information
+about future loss distributions.
+
+The empirical distribution
+may change over time due to
+market conditions, financial
+developments, and structural
+changes in the company.
+
+At the 99\% confidence level,
+the Expected Shortfall estimate
+is based on approximately
+20 extreme observations.
+
+This relatively small tail
+sample introduces estimation
+uncertainty.
+
+No out-of-sample VaR backtesting
+or conditional volatility
+forecasting has been conducted.
+
+\subsection{Return Interval and Annualization}
+
+The common-date dataset may
+contain return intervals
+covering multiple trading
+sessions.
+
+The use of 252 observations
+as an annualization factor
+therefore represents an
+approximation.
+
+These limitations should be
+considered when comparing
+the results with conventional
+daily financial risk estimates.
+
+% ============================================================
+\section{Summary of Quantitative Risk Findings}
+% ============================================================
+
+The quantitative risk analysis
+provides the following principal
+findings.
+
+\begin{enumerate}
+
+    \item Nexi generated an annualized
+    arithmetic return of approximately
+    0.39\%, accompanied by annualized
+    simple-return volatility of 36.88\%.
+
+    \item The estimated Sharpe and
+    Sortino ratios were close to zero,
+    indicating limited historical
+    return compensation relative
+    to the measured risk.
+
+    \item The negative Calmar ratio
+    reflects substantial historical
+    drawdown exposure and negative
+    compounded performance.
+
+    \item The full-sample market
+    beta of 0.9668 indicates
+    systematic market exposure
+    close to that of the benchmark.
+
+    \item The estimated annualized
+    regression alpha of $-12.10\%$
+    indicates historical underperformance
+    relative to the fitted market
+    model, although statistical
+    significance remains untested.
+
+    \item The market regression
+    explains approximately 29.61\%
+    of Nexi's historical return
+    variation.
+
+    \item The latest rolling beta
+    of 0.6802 indicates lower recent
+    market sensitivity relative
+    to the historical rolling average.
+
+    \item Nexi recorded negative
+    benchmark-relative performance,
+    reflected in an information
+    ratio of $-0.4048$.
+
+    \item Historical 99\% Value
+    at Risk and Expected Shortfall
+    were estimated at approximately
+    6.62\% and 9.54\%, respectively.
+
+    \item Nexi exhibited lower
+    historical tail-risk estimates
+    than Adyen and Worldline,
+    but greater downside risk
+    than the FTSE MIB.
+
+\end{enumerate}
+
+Overall, the historical evidence
+indicates that Nexi experienced
+substantial investment risk
+without generating strong
+historical risk-adjusted returns.
+
+However, historical underperformance
+does not necessarily imply
+unattractive future investment
+prospects.
+
+A comprehensive assessment
+requires an investigation
+of the company's underlying
+financial performance, operating
+profitability, leverage,
+cash flow generation, and
+future growth opportunities.
+
+The subsequent chapter therefore
+examines Nexi's fundamental
+financial characteristics,
+providing the basis for the
+discounted cash flow and
+relative valuation analyses.

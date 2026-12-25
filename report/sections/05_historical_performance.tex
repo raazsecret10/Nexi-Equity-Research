@@ -1,0 +1,897 @@
+﻿
+% ============================================================
+% CHAPTER 5: HISTORICAL SHARE PRICE PERFORMANCE
+% ============================================================
+
+\section{Introduction}
+
+This chapter examines the historical share price
+performance of Nexi S.p.A. relative to the Italian
+equity market and two European payment-sector
+competitors, Adyen and Worldline.
+
+The objective is to evaluate historical shareholder
+performance, return characteristics, volatility,
+drawdown exposure, and the relationship between
+Nexi and comparable financial instruments.
+
+The comparative analysis covers the period from
+18 April 2019 to 21 December 2026, comprising
+1,950 common price observations and 1,949
+return observations.
+
+The individual Nexi price series extends to
+22 December 2026.
+
+All calculations and visualizations were generated
+using the Python script:
+
+\begin{center}
+\texttt{04\_descriptive\_analysis.py}
+\end{center}
+
+% ============================================================
+\section{Historical Share Price Evolution}
+% ============================================================
+
+The historical evolution of Nexi's share price
+provides an initial perspective on the company's
+market performance.
+
+Figure \ref{fig:nexi_price} presents the historical
+closing price of Nexi over the available
+observation period.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {01_nexi_historical_price.png}
+    \caption{Historical share price of Nexi S.p.A.}
+    \label{fig:nexi_price}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+The latest available closing price in the
+individual Nexi dataset is EUR 4.499,
+recorded on 22 December 2026.
+
+The historical price series provides evidence
+of substantial fluctuations in the company's
+market valuation.
+
+Changes in the share price may reflect several
+factors, including:
+
+\begin{itemize}
+    \item Changes in expected future earnings;
+    \item Macroeconomic and monetary conditions;
+    \item Developments in the European payments industry;
+    \item Changes in financing costs and leverage;
+    \item Competitive pressures;
+    \item Investor expectations and market sentiment.
+\end{itemize}
+
+The historical share price alone does not establish
+whether the company is currently undervalued
+or overvalued.
+
+The subsequent chapters examine quantitative risk,
+technical indicators, and systematic trading strategies.
+
+% ============================================================
+\section{Normalized Historical Performance}
+% ============================================================
+
+Direct comparisons between share prices and
+market indices are difficult because the
+instruments have different initial price levels.
+
+To facilitate comparison, each price series
+is normalized to an initial value of 100.
+
+The normalized price index is defined as:
+
+\begin{equation}
+I_{i,t}
+=
+100 \times \frac{P_{i,t}}{P_{i,0}}
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $I_{i,t}$ denotes the normalized value
+    of asset $i$ at observation $t$;
+
+    \item $P_{i,t}$ denotes its adjusted price
+    or benchmark index level;
+
+    \item $P_{i,0}$ denotes its initial value
+    on 18 April 2019.
+\end{itemize}
+
+This transformation allows all instruments to
+be compared from an identical starting value.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {02_normalized_performance.png}
+    \caption{Normalized historical performance
+    of Nexi, FTSE MIB, Adyen, and Worldline}
+    \label{fig:normalized_performance}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+The results reveal substantial differences
+in historical performance.
+
+The FTSE MIB recorded the strongest cumulative
+performance, followed by Adyen.
+
+Nexi experienced a negative cumulative return,
+while Worldline recorded the weakest performance
+among the selected instruments.
+
+The considerable divergence between the payment
+companies suggests that sector membership alone
+does not determine long-term shareholder returns.
+
+Company-specific fundamentals, strategic decisions,
+financial structures, and competitive positioning
+may contribute to these differences.
+
+% ============================================================
+\section{Cumulative Return and Annualized Growth}
+% ============================================================
+
+\subsection{Cumulative Return}
+
+The cumulative return over the observation
+period is calculated as:
+
+\begin{equation}
+CR_i =
+\frac{P_{i,T}}{P_{i,0}}-1
+\end{equation}
+
+Alternatively, cumulative performance can be
+expressed using compounded simple returns:
+
+\begin{equation}
+CR_i =
+\prod_{t=1}^{T}(1+R_{i,t})-1
+\end{equation}
+
+\subsection{Compound Annual Growth Rate}
+
+The Compound Annual Growth Rate (CAGR)
+represents the constant annual growth rate
+that would reproduce the observed cumulative
+performance.
+
+It is calculated as:
+
+\begin{equation}
+CAGR_i =
+\left(
+\frac{P_{i,T}}{P_{i,0}}
+\right)^{1/Y}-1
+\end{equation}
+
+where $Y$ represents the sample duration
+expressed in calendar years.
+
+For the common sample:
+
+\begin{equation}
+Y=7.6769
+\end{equation}
+
+\subsection{Empirical Results}
+
+\begin{table}[H]
+    \centering
+    \caption{Historical performance and risk comparison}
+    \resizebox{\textwidth}{!}{
+        \input{tables/historical_performance.tex}
+    }
+    \label{tab:historical_performance}
+\end{table}
+
+Nexi recorded a cumulative return of
+$-39.37\%$, corresponding to a CAGR
+of approximately $-6.31\%$.
+
+In contrast, the FTSE MIB recorded
+a cumulative return of $129.25\%$
+and a CAGR of $11.41\%$.
+
+The difference in annualized compounded
+performance is therefore approximately:
+
+\begin{equation}
+\Delta CAGR =
+-6.31\%-11.41\%
+=
+-17.72
+\end{equation}
+
+percentage points per year.
+
+This result indicates substantial historical
+underperformance relative to the domestic
+equity market.
+
+However, this difference is a descriptive
+performance measure rather than a
+risk-adjusted estimate of abnormal returns.
+
+% ============================================================
+\section{Hypothetical Investment Performance}
+% ============================================================
+
+To provide an economically intuitive interpretation,
+a hypothetical initial investment of EUR 10,000
+is considered for each instrument.
+
+The terminal investment value is calculated as:
+
+\begin{equation}
+V_T=V_0(1+CR)
+\end{equation}
+
+where:
+
+\begin{equation}
+V_0=10,000
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Hypothetical investment performance}
+    \begin{tabular}{lrrr}
+        \toprule
+        Asset & Initial (EUR) & Final (EUR) & Gain/Loss \\
+        \midrule
+        Nexi & 10,000 & 6,063.30 & -39.37\% \\
+        FTSE MIB & 10,000 & 22,924.81 & 129.25\% \\
+        Adyen & 10,000 & 12,531.34 & 25.31\% \\
+        Worldline & 10,000 & 201.76 & -97.98\% \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:hypothetical_investment}
+\end{table}
+
+The hypothetical Nexi investment would have
+declined to approximately EUR 6,063,
+representing a loss of EUR 3,937.
+
+The equivalent benchmark simulation would
+have reached approximately EUR 22,925.
+
+These calculations exclude transaction costs,
+taxes, and implementation costs.
+
+Adjusted equity prices are used as proxies
+for corporate-action-adjusted investment
+performance, whereas the FTSE MIB simulation
+is based on a price index that excludes
+constituent dividend income.
+
+The results should therefore not be interpreted
+as a fully consistent total-return comparison.
+
+% ============================================================
+\section{Statistical Properties of Returns}
+% ============================================================
+
+\subsection{Mean and Median Returns}
+
+The sample mean logarithmic return is defined as:
+
+\begin{equation}
+\bar{r}_i =
+\frac{1}{T}
+\sum_{t=1}^{T}r_{i,t}
+\end{equation}
+
+The median represents the central observation
+of the ordered return distribution.
+
+Unlike the arithmetic mean, the median is
+less sensitive to extreme observations.
+
+Nexi recorded a mean logarithmic return
+of $-0.0257\%$ per observation and a
+median return of $0.0317\%$.
+
+The difference between these measures
+suggests that negative extreme observations
+materially affected average historical
+performance.
+
+\subsection{Return Volatility}
+
+The sample standard deviation is calculated as:
+
+\begin{equation}
+s_i =
+\sqrt{
+\frac{1}{T-1}
+\sum_{t=1}^{T}
+(r_{i,t}-\bar{r}_i)^2
+}
+\end{equation}
+
+Volatility is used as a conventional measure
+of historical return variability.
+
+Annualized volatility is estimated using:
+
+\begin{equation}
+\sigma_{i,annual}
+=
+s_i\sqrt{252}
+\end{equation}
+
+The annualization factor of 252 represents
+the conventional number of trading days
+in a calendar year.
+
+This scaling is approximate because some
+common-date return intervals may span
+multiple trading sessions.
+
+\subsection{Descriptive Statistics}
+
+\begin{table}[H]
+    \centering
+    \caption{Descriptive statistics of logarithmic returns}
+    \resizebox{\textwidth}{!}{
+        \input{tables/descriptive_statistics.tex}
+    }
+    \label{tab:descriptive_statistics}
+\end{table}
+
+Nexi recorded annualized logarithmic-return
+volatility of approximately $37.14\%$.
+
+The corresponding volatility estimates
+for the benchmark and peers are:
+
+\begin{itemize}
+    \item FTSE MIB: $21.01\%$;
+    \item Adyen: $47.69\%$;
+    \item Worldline: $63.96\%$.
+\end{itemize}
+
+Nexi was the least volatile payment company
+within the selected peer group.
+
+Nevertheless, its historical volatility was
+approximately 1.77 times that of the
+Italian equity market benchmark.
+
+% ============================================================
+\section{Historical Return Dynamics}
+% ============================================================
+
+Figure \ref{fig:nexi_returns} illustrates
+the evolution of Nexi's individual
+logarithmic return series.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {03_nexi_daily_returns.png}
+    \caption{Historical logarithmic returns of Nexi}
+    \label{fig:nexi_returns}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+The return series exhibits substantial
+fluctuations and several extreme observations.
+
+Periods of relatively large price movements
+appear alongside periods of more moderate
+return variability.
+
+Such patterns motivate the investigation
+of time-varying volatility.
+
+However, visual evidence alone is insufficient
+to formally establish volatility clustering
+or conditional heteroskedasticity.
+
+\subsection{Extreme Return Observations}
+
+The largest absolute logarithmic returns
+recorded in the individual Nexi dataset
+are presented below.
+
+\begin{table}[H]
+    \centering
+    \caption{Largest absolute Nexi log returns}
+    \begin{tabular}{lrr}
+        \toprule
+        Date & Log return (\%) & Direction \\
+        \midrule
+        12 March 2020 & -21.6902 & Negative \\
+        5 March 2026 & -18.1908 & Negative \\
+        24 March 2020 & 15.7722 & Positive \\
+        25 October 2023 & -14.3467 & Negative \\
+        18 October 2023 & 12.3711 & Positive \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:nexi_extreme_returns}
+\end{table}
+
+The largest negative observation occurred
+during the COVID-19 financial market crisis.
+
+The other extreme observations warrant
+further investigation of contemporaneous
+company announcements and market developments.
+
+The observations are provisionally retained
+because genuine market shocks constitute
+important information for downside-risk
+assessment.
+
+% ============================================================
+\section{Return Distribution and Tail Characteristics}
+% ============================================================
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {04_nexi_return_distribution.png}
+    \caption{Empirical distribution of Nexi log returns}
+    \label{fig:nexi_distribution}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+The empirical return distribution is examined
+using measures of asymmetry and tail behaviour.
+
+\subsection{Skewness}
+
+Skewness measures the asymmetry of a
+probability distribution.
+
+At the population level, skewness is defined as:
+
+\begin{equation}
+\gamma_1 =
+\frac{
+E[(r-\mu)^3]
+}{
+\sigma^3
+}
+\end{equation}
+
+A negative value indicates negative
+distributional asymmetry.
+
+The empirical skewness estimate for
+Nexi is:
+
+\begin{equation}
+\widehat{\gamma}_1=-0.7234
+\end{equation}
+
+This result indicates a negatively skewed
+historical return distribution.
+
+\subsection{Excess Kurtosis}
+
+Excess kurtosis is defined at the population
+level as:
+
+\begin{equation}
+\gamma_2 =
+\frac{
+E[(r-\mu)^4]
+}{
+\sigma^4
+}-3
+\end{equation}
+
+A normal distribution has an excess
+kurtosis of zero.
+
+Nexi recorded estimated excess kurtosis of:
+
+\begin{equation}
+\widehat{\gamma}_2=9.5081
+\end{equation}
+
+The empirical estimates were calculated
+using the bias-adjusted sample estimators
+implemented in the pandas library.
+
+\begin{table}[H]
+    \centering
+    \caption{Distributional characteristics of returns}
+    \begin{tabular}{lrr}
+        \toprule
+        Asset & Skewness & Excess kurtosis \\
+        \midrule
+        Nexi & -0.7234 & 9.5081 \\
+        FTSE MIB & -2.0515 & 26.0570 \\
+        Adyen & -1.9615 & 49.5411 \\
+        Worldline & -6.5801 & 136.9295 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+All four instruments exhibit negative
+skewness and substantial positive excess
+kurtosis.
+
+These characteristics suggest departures
+from normality and significant exposure
+to extreme return observations.
+
+Formal normality testing is not performed
+in this chapter.
+
+Nevertheless, the distributional findings
+support the use of historical simulation
+for the downside-risk measures developed
+in Chapter 6.
+
+% ============================================================
+\section{Frequency of Positive Returns}
+% ============================================================
+
+The proportion of positive return observations
+is calculated as:
+
+\begin{equation}
+F_i^{+} =
+\frac{1}{T}
+\sum_{t=1}^{T}
+\mathbf{1}(R_{i,t}>0)
+\end{equation}
+
+where $\mathbf{1}(\cdot)$ is an indicator
+function.
+
+\begin{table}[H]
+    \centering
+    \caption{Frequency of positive return observations}
+    \begin{tabular}{lr}
+        \toprule
+        Asset & Positive observations (\%) \\
+        \midrule
+        Nexi & 50.33 \\
+        FTSE MIB & 55.21 \\
+        Adyen & 51.92 \\
+        Worldline & 50.03 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Despite recording positive returns in
+slightly more than half of the sample
+observations, Nexi generated a negative
+cumulative return.
+
+Similarly, Worldline recorded positive
+returns in approximately half of its
+observations while experiencing a substantial
+decline in cumulative investment value.
+
+These findings demonstrate that the frequency
+of positive returns alone is insufficient
+to evaluate long-term investment performance.
+
+The magnitude and compounding of gains
+and losses must also be considered.
+
+% ============================================================
+\section{Historical Drawdown Analysis}
+% ============================================================
+
+\subsection{Drawdown Definition}
+
+Drawdown measures the decline in an asset's
+value relative to its previous historical peak.
+
+The running maximum is defined as:
+
+\begin{equation}
+M_{i,t} =
+\max_{0\leq s\leq t}P_{i,s}
+\end{equation}
+
+The corresponding drawdown is:
+
+\begin{equation}
+DD_{i,t} =
+\frac{P_{i,t}}{M_{i,t}}-1
+\end{equation}
+
+Maximum drawdown is defined as:
+
+\begin{equation}
+MDD_i =
+\min_{0\leq t\leq T}DD_{i,t}
+\end{equation}
+
+Unlike volatility, drawdown explicitly
+captures the magnitude of cumulative
+peak-to-trough losses.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {05_historical_drawdowns.png}
+    \caption{Historical drawdowns of Nexi,
+    the benchmark, and selected peers}
+    \label{fig:drawdowns}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+\subsection{Maximum Drawdown Results}
+
+\begin{table}[H]
+    \centering
+    \caption{Historical maximum drawdown}
+    \begin{tabular}{lr}
+        \toprule
+        Asset & Maximum drawdown (\%) \\
+        \midrule
+        Nexi & -84.94 \\
+        FTSE MIB & -41.54 \\
+        Adyen & -77.19 \\
+        Worldline & -99.08 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Nexi experienced a maximum drawdown
+of approximately $84.94\%$.
+
+This indicates that its adjusted share
+price declined substantially relative
+to a previously established peak.
+
+Although Nexi exhibited lower historical
+volatility than Adyen, its maximum drawdown
+was larger.
+
+This distinction illustrates that volatility
+and drawdown capture different dimensions
+of investment risk.
+
+\subsection{Required Recovery Return}
+
+Following a drawdown of magnitude $d$,
+the return required to recover the
+previous peak is:
+
+\begin{equation}
+R_{recovery} =
+\frac{1}{1-d}-1
+\end{equation}
+
+For Nexi's observed maximum drawdown:
+
+\begin{equation}
+R_{recovery} =
+\frac{1}{1-0.849442}-1
+\end{equation}
+
+\begin{equation}
+R_{recovery}\approx 564.20\%
+\end{equation}
+
+The substantial recovery requirement
+demonstrates the asymmetric relationship
+between investment losses and subsequent
+gains.
+
+A large percentage loss requires a
+disproportionately larger percentage
+gain to restore the initial value.
+
+% ============================================================
+\section{Time-Varying Historical Volatility}
+% ============================================================
+
+A constant full-sample volatility estimate
+may conceal significant changes in risk
+over time.
+
+To investigate these changes, rolling
+annualized volatility is calculated using
+a window of 63 return observations.
+
+This window approximately corresponds
+to one trading quarter.
+
+The rolling volatility estimator is:
+
+\begin{equation}
+\sigma_{i,t}^{(w)}
+=
+\sqrt{
+\frac{252}{w-1}
+\sum_{j=0}^{w-1}
+(r_{i,t-j}-\bar{r}_{i,t}^{(w)})^2
+}
+\end{equation}
+
+where:
+
+\begin{equation}
+w=63
+\end{equation}
+
+and $\bar{r}_{i,t}^{(w)}$ represents the
+mean return within the rolling window.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {06_rolling_volatility.png}
+    \caption{63-observation rolling annualized volatility}
+    \label{fig:rolling_volatility}
+\end{figure}
+
+\noindent
+\textit{Source: Titoli del Giorno calculations based on
+Yahoo Finance data.}
+
+The rolling framework provides a dynamic
+representation of historical return variability.
+
+It allows periods of elevated risk to
+be distinguished from periods of lower
+market uncertainty.
+
+The estimates remain backward-looking
+and should not be interpreted as formal
+conditional volatility forecasts.
+
+% ============================================================
+\section{Correlation Analysis}
+% ============================================================
+
+The Pearson correlation coefficient is
+used to examine the linear relationship
+between asset returns.
+
+For assets $i$ and $j$, the sample
+correlation coefficient is defined as:
+
+\begin{equation}
+\rho_{ij} =
+\frac{
+\operatorname{Cov}(r_i,r_j)
+}{
+\sigma_i\sigma_j
+}
+\end{equation}
+
+Correlation coefficients range between
+$-1$ and $1$.
+
+Positive correlation indicates that the
+returns tend to move in the same direction,
+whereas negative correlation indicates
+an inverse linear relationship.
+
+\begin{table}[H]
+    \centering
+    \caption{Correlation matrix of logarithmic returns}
+    \resizebox{\textwidth}{!}{
+        \input{tables/correlation_matrix.tex}
+    }
+    \label{tab:correlation_matrix}
+\end{table}
+
+The estimated correlations between Nexi
+and the other instruments are:
+
+\begin{itemize}
+    \item FTSE MIB: $0.5494$;
+    \item Adyen: $0.4505$;
+    \item Worldline: $0.4705$.
+\end{itemize}
+
+Nexi exhibits moderate positive correlations
+with both its domestic market benchmark
+and the selected payment-sector peers.
+
+The strongest of these relationships
+is observed between Nexi and the
+FTSE MIB.
+
+Nevertheless, none of the estimated
+correlations approaches perfect positive
+dependence.
+
+This suggests that substantial variation
+in Nexi's returns cannot be captured
+by the movements of any single comparison
+instrument.
+
+Correlation does not establish causality
+and may change across different market
+conditions.
+
+A more detailed investigation of market
+exposure is conducted through the
+regression analysis in Chapter 6.
+
+% ============================================================
+\section{Summary of Historical Findings}
+% ============================================================
+
+The historical market analysis provides
+several important findings.
+
+\begin{enumerate}
+
+    \item Nexi generated a cumulative return
+    of $-39.37\%$ and a CAGR of $-6.31\%$
+    over the common observation period.
+
+    \item Nexi substantially underperformed
+    the Italian equity market and Adyen,
+    while outperforming Worldline.
+
+    \item Annualized logarithmic-return
+    volatility reached approximately
+    $37.14\%$, exceeding the corresponding
+    benchmark estimate of $21.01\%$.
+
+    \item Nexi exhibited negative skewness
+    and substantial excess kurtosis,
+    indicating asymmetric returns and
+    exposure to extreme observations.
+
+    \item The maximum historical drawdown
+    reached approximately $84.94\%$.
+
+    \item Nexi exhibited moderate positive
+    correlations with its domestic market
+    benchmark and European payment-sector
+    peers.
+
+\end{enumerate}
+
+These findings establish the historical market context
+for the subsequent quantitative risk and technical analyses.
+
+Historical underperformance alone does not establish
+whether Nexi represents an attractive investment.
+
+The analysis remains focused on observable market behaviour,
+historical risk, and systematic trading strategies rather
+than intrinsic value estimation.
+
+The next chapter extends the analysis
+through market beta estimation,
+risk-adjusted performance measures,
+Value at Risk, and Expected Shortfall.
+
