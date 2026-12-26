@@ -26,4 +26,7 @@ Thumbs.db
 
 # Market datasets pending redistribution permission
 data/raw/
-data/processed/report/main_before_final.tex
+data/processed/
+
+# Report backups
+report/main_before_final.tex
