@@ -30,3 +30,6 @@ data/processed/
 
 # Report backups
 report/main_before_final.tex
+# Additional report backups
+report/main_backup.tex
+report/sections_backup/
